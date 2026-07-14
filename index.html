@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshit Gautam | Portfolio</title>
+<meta name="description" content="Akshit Gautam - Computer Science Engineering Student | Aspiring Frontend Developer">
+
+<!-- Google Font: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">AG</div>
+    <div class="loader-bar"><span></span></div>
+    <p class="loader-text">Loading portfolio...</p>
+  </div>
+</div>
+
+<!-- ===================== CURSOR GLOW ===================== -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===================== SCROLL PROGRESS BAR ===================== -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===================== ANIMATED BACKGROUND PARTICLES ===================== -->
+<canvas id="particles"></canvas>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">Akshit<span>.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+      <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section id="home" class="hero">
+  <div class="hero-container">
+    <div class="hero-text fade-in">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Akshit Gautam</h1>
+      <h2 class="hero-role">
+        <span id="typedText"></span><span class="cursor-blink">|</span>
+      </h2>
+      <p class="hero-intro">
+        Hi! I'm Akshit Gautam, a Computer Science Engineering student passionate about
+        web development and creating responsive, user-friendly websites. I enjoy solving
+        real-world problems through programming and continuously improving my skills by
+        building projects and learning modern technologies.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary glow-btn" download>
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <i class="fa-solid fa-paper-plane"></i> Contact Me
+        </a>
+      </div>
+
+      <div class="hero-socials">
+        <a href="https://github.com/GlitchedAkshit" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/akshitgautam14" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:akshitgautam062@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-in">
+      <div class="profile-ring">
+        <div class="profile-placeholder">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <div class="orbit-dot dot1"><i class="fa-brands fa-html5"></i></div>
+        <div class="orbit-dot dot2"><i class="fa-brands fa-css3-alt"></i></div>
+        <div class="orbit-dot dot3"><i class="fa-brands fa-js"></i></div>
+        <div class="orbit-dot dot4"><i class="fa-brands fa-react"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+    <i class="fa-solid fa-chevron-down"></i>
+  </a>
+</section>
+
+<!-- ===================== ABOUT SECTION ===================== -->
+<section id="about" class="section about">
+  <div class="section-header fade-in">
+    <p class="section-tag">About Me</p>
+    <h2 class="section-title">Get To Know Me</h2>
+  </div>
+
+  <div class="about-container">
+    <div class="about-text fade-in">
+      <p>
+        I am currently pursuing B.Tech in Computer Science Engineering at
+        Guru Tegh Bahadur Institute of Technology (GTBIT), affiliated with GGSIPU.
+        My goal is to become a skilled frontend developer and contribute to impactful
+        software projects. I enjoy learning new technologies, exploring UI/UX design,
+        and building interactive web applications.
+      </p>
+
+      <div class="soft-skills">
+        <span class="soft-skill-pill"><i class="fa-solid fa-puzzle-piece"></i> Problem Solving</span>
+        <span class="soft-skill-pill"><i class="fa-solid fa-people-group"></i> Teamwork</span>
+        <span class="soft-skill-pill"><i class="fa-solid fa-comments"></i> Communication</span>
+        <span class="soft-skill-pill"><i class="fa-solid fa-bolt"></i> Quick Learner</span>
+        <span class="soft-skill-pill"><i class="fa-solid fa-clock"></i> Time Management</span>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats fade-in">
+      <div class="stat-card glass">
+        <h3 class="counter" data-target="2">0</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-card glass">
+        <h3 class="counter" data-target="9">0</h3>
+        <p>Technologies Learned</p>
+      </div>
+      <div class="stat-card glass goal-card">
+        <h3><i class="fa-solid fa-bullseye"></i></h3>
+        <p>Current Goal: Become a Frontend and Backend Developer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS SECTION ===================== -->
+<section id="skills" class="section skills">
+  <div class="section-header fade-in">
+    <p class="section-tag">Skills</p>
+    <h2 class="section-title">What I Work With</h2>
+  </div>
+
+  <div class="skills-container">
+    <div class="skill-bars fade-in">
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>HTML</span><span>90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>CSS</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>JavaScript</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>React (Learning)</span><span>50%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="50"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>C++</span><span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Java</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Python</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Git</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>GitHub</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-icons fade-in">
+      <div class="skill-icon-card glass"><i class="fa-brands fa-html5"></i><span>HTML</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-css3-alt"></i><span>CSS</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-react"></i><span>React</span></div>
+      <div class="skill-icon-card glass"><i class="fa-solid fa-code"></i><span>C++</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-java"></i><span>Java</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-python"></i><span>Python</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+      <div class="skill-icon-card glass"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS SECTION ===================== -->
+<section id="projects" class="section projects">
+  <div class="section-header fade-in">
+    <p class="section-tag">Projects</p>
+    <h2 class="section-title">Things I've Built</h2>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card glass fade-in">
+      <div class="project-icon"><i class="fa-solid fa-plane"></i></div>
+      <h3>Flight Seat Reservation System</h3>
+      <p class="project-tech">C++ &bull; OOP &bull; File Handling</p>
+      <p class="project-desc">
+        A console-based flight reservation system that allows users to book flights,
+        cancel reservations, manage seat availability, and store booking information
+        using file handling.
+      </p>
+      <div class="project-links">
+        <a href="#" class="btn btn-small btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="#" class="btn btn-small btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card glass fade-in">
+      <div class="project-icon"><i class="fa-solid fa-laptop-code"></i></div>
+      <h3>Personal Portfolio Website</h3>
+      <p class="project-tech">HTML &bull; CSS &bull; JavaScript</p>
+      <p class="project-desc">
+        A responsive portfolio website showcasing my skills, education, projects,
+        and contact details with modern UI and interactive animations.
+      </p>
+      <div class="project-links">
+        <a href="#" class="btn btn-small btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="#" class="btn btn-small btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION SECTION ===================== -->
+<section id="education" class="section education">
+  <div class="section-header fade-in">
+    <p class="section-tag">Education</p>
+    <h2 class="section-title">My Academic Journey</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content glass">
+        <h3>Bachelor of Technology</h3>
+        <p class="timeline-sub">Computer Science Engineering</p>
+        <p class="timeline-org">Guru Tegh Bahadur Institute of Technology (GTBIT)</p>
+        <p class="timeline-org">Affiliated to GGSIPU</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT SECTION ===================== -->
+<section id="contact" class="section contact">
+  <div class="section-header fade-in">
+    <p class="section-tag">Contact</p>
+    <h2 class="section-title">Let's Connect</h2>
+  </div>
+
+  <div class="contact-container">
+    <div class="contact-cards fade-in">
+      <a href="mailto:akshitgautam062@gmail.com" class="contact-card glass">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Email</h3>
+        <p>akshitgautam062@gmail.com</p>
+      </a>
+      <a href="https://github.com/GlitchedAkshit" target="_blank" class="contact-card glass">
+        <i class="fa-brands fa-github"></i>
+        <h3>GitHub</h3>
+        <p>github.com/GlitchedAkshit</p>
+      </a>
+      <a href="https://www.linkedin.com/in/akshitgautam14/" target="_blank" class="contact-card glass">
+        <i class="fa-brands fa-linkedin"></i>
+        <h3>LinkedIn</h3>
+        <p>linkedin.com/in/akshitgautam14/</p>
+      </a>
+    </div>
+
+    <form class="contact-form glass fade-in" id="contactForm">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary glow-btn full-width">
+        <i class="fa-solid fa-paper-plane"></i> Send Message
+      </button>
+      <p class="form-status" id="formStatus"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <p>&copy; 2026 Akshit Gautam</p>
+  <p>Built with HTML, CSS &amp; JavaScript</p>
+</footer>
+
+<!-- ===================== BACK TO TOP ===================== -->
+<button id="backToTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
