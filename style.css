@@ -2,15 +2,15 @@
    ROOT VARIABLES
 ========================================================= */
 :root {
-  --bg: #0B1120;
-  --bg-alt: #0f1729;
+  --bg: #140a2b;
+  --bg-alt: #19243e;
   --primary: #3B82F6;
   --accent: #60A5FA;
-  --purple: #8B7CF6;
-  --white: #F1F5F9;
-  --muted: #94A3B8;
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --purple: #f80000;
+  --white: #ffffff;
+  --muted: #ffffff;
+  --glass-bg: rgba(243, 24, 24, 0.04);
+  --glass-border: rgba(7, 254, 7, 0.08);
   --radius: 16px;
   --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   --font: 'Poppins', sans-serif;
@@ -365,6 +365,19 @@ body::before {
 .btn-outline:hover,
 .btn-small:hover {
   transform: translateY(-3px);
+}
+
+.btn-disabled,
+.btn-disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  font-family: inherit;
+}
+
+.btn-hidden {
+  display: none !important;
 }
 
 /* =========================================================
@@ -824,6 +837,14 @@ body::before {
   margin-bottom: 0.3rem;
 }
 
+.timeline-date {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
 .timeline-sub {
   color: var(--accent);
   font-weight: 500;
@@ -920,6 +941,14 @@ body::before {
   color: var(--accent);
   text-align: center;
   min-height: 1.2rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.form-status.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* =========================================================

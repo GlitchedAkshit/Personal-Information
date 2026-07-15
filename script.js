@@ -1,5 +1,6 @@
-
+// =========================================================
 // LOADER
+// =========================================================
 window.addEventListener('load', () => {
   const loader = document.getElementById('loader');
   setTimeout(() => {
@@ -7,14 +8,36 @@ window.addEventListener('load', () => {
   }, 1200);
 });
 
+// =========================================================
 // CURSOR GLOW EFFECT
+// =========================================================
 const cursorGlow = document.getElementById('cursorGlow');
 document.addEventListener('mousemove', (e) => {
   cursorGlow.style.left = `${e.clientX}px`;
   cursorGlow.style.top = `${e.clientY}px`;
 });
 
+// =========================================================
+// RESUME BUTTON AVAILABILITY CHECK
+// If resume.pdf isn't present, hide the button instead of
+// leaving a broken download link.
+// =========================================================
+const resumeBtn = document.getElementById('resumeBtn');
+if (resumeBtn) {
+  fetch(resumeBtn.getAttribute('href'), { method: 'HEAD' })
+    .then((res) => {
+      if (!res.ok) {
+        resumeBtn.classList.add('btn-hidden');
+      }
+    })
+    .catch(() => {
+      resumeBtn.classList.add('btn-hidden');
+    });
+}
+
+// =========================================================
 // SCROLL PROGRESS BAR
+// =========================================================
 const scrollProgress = document.getElementById('scrollProgress');
 function updateScrollProgress() {
   const scrollTop = window.scrollY;
@@ -23,8 +46,9 @@ function updateScrollProgress() {
   scrollProgress.style.width = `${progress}%`;
 }
 
-
+// =========================================================
 // NAVBAR SCROLL STATE + ACTIVE SECTION HIGHLIGHT
+// =========================================================
 const navbar = document.getElementById('navbar');
 const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('section[id]');
@@ -67,23 +91,36 @@ window.addEventListener('scroll', () => {
   updateNavOnScroll();
 });
 
+// =========================================================
 // MOBILE HAMBURGER MENU
+// =========================================================
 const hamburger = document.getElementById('hamburger');
 const navLinksContainer = document.getElementById('navLinks');
 
 hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('active');
+  const isOpen = hamburger.classList.toggle('active');
   navLinksContainer.classList.toggle('active');
+  hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+
+hamburger.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    hamburger.click();
+  }
 });
 
 navLinks.forEach((link) => {
   link.addEventListener('click', () => {
     hamburger.classList.remove('active');
     navLinksContainer.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
   });
 });
 
+// =========================================================
 // TYPING ANIMATION (HERO ROLE)
+// =========================================================
 const roles = [
   'Computer Science Engineering Student',
   'Aspiring Frontend Developer'
@@ -120,7 +157,9 @@ function typeLoop() {
 
 typeLoop();
 
+// =========================================================
 // FADE-IN ON SCROLL (Intersection Observer)
+// =========================================================
 const fadeEls = document.querySelectorAll('.fade-in');
 
 const fadeObserver = new IntersectionObserver(
@@ -137,7 +176,9 @@ const fadeObserver = new IntersectionObserver(
 
 fadeEls.forEach((el) => fadeObserver.observe(el));
 
+// =========================================================
 // ANIMATED SKILL BARS (trigger when in view)
+// =========================================================
 const skillBars = document.querySelectorAll('.skill-bar-fill');
 
 const skillObserver = new IntersectionObserver(
@@ -156,7 +197,9 @@ const skillObserver = new IntersectionObserver(
 
 skillBars.forEach((bar) => skillObserver.observe(bar));
 
+// =========================================================
 // ANIMATED COUNTERS (STATISTICS)
+// =========================================================
 const counters = document.querySelectorAll('.counter');
 
 const counterObserver = new IntersectionObserver(
@@ -187,26 +230,34 @@ const counterObserver = new IntersectionObserver(
 
 counters.forEach((counter) => counterObserver.observe(counter));
 
+// =========================================================
 // BACK TO TOP BUTTON
+// =========================================================
 backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// =========================================================
 // CONTACT FORM (frontend only)
+// =========================================================
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
 contactForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  formStatus.textContent = "Thanks for reaching out! I'll get back to you soon.";
+  formStatus.textContent = "Thank you! This portfolio is currently a demo website. Feel free to contact me through Email or LinkedIn.";
+  formStatus.classList.add('show');
   contactForm.reset();
 
   setTimeout(() => {
+    formStatus.classList.remove('show');
     formStatus.textContent = '';
-  }, 5000);
+  }, 6000);
 });
 
+// =========================================================
 // FLOATING BACKGROUND PARTICLES (canvas)
+// =========================================================
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -251,6 +302,7 @@ function drawParticles() {
 
   requestAnimationFrame(drawParticles);
 }
+
 resizeCanvas();
 createParticles();
 drawParticles();
