@@ -2,360 +2,267 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akshit Gautam | Portfolio</title>
-<meta name="description" content="Akshit Gautam - Computer Science Engineering Student | Aspiring Frontend Developer">
-<meta name="theme-color" content="#0B1120">
+<meta name="description" content="Akshit Gautam, Computer Science student building web and AI tools in Python and JavaScript.">
+<meta name="theme-color" content="#160705">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff5a3d'/%3E%3Ctext x='50' y='74' font-size='78' font-family='Helvetica,Arial,sans-serif' font-style='italic' fill='%23250602' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
 
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B1120'/%3E%3Ctext x='50' y='68' font-size='55' font-family='Poppins,sans-serif' font-weight='700' fill='%233B82F6' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
-
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Akshit Gautam | Portfolio">
-<meta property="og:description" content="Computer Science Engineering Student | Aspiring Frontend Developer">
-
-<!-- Twitter Card -->
+<meta property="og:description" content="Computer Science student building web and AI tools in Python and JavaScript.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Akshit Gautam | Portfolio">
-<meta name="twitter:description" content="Computer Science Engineering Student | Aspiring Frontend Developer">
 
-<!-- Google Font: Poppins -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&display=block" media="print" onload="this.media='all'" data-font>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&display=block" media="print" onload="this.media='all'" data-font>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=block" media="print" onload="this.media='all'" data-font>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&display=block"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&display=block"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=block"></noscript>
+<link rel="preload" as="image" href="assets/identity-screening.webp">
+<link rel="preload" as="image" href="assets/tracemind.webp">
+<link rel="preload" as="image" href="assets/securedocs.webp">
 
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<!-- ===================== LOADING SCREEN ===================== -->
-<div id="loader">
-  <div class="loader-content">
-    <div class="loader-logo">AG</div>
-    <div class="loader-bar"><span></span></div>
-    <p class="loader-text">Loading portfolio...</p>
+<header class="hero" id="home" data-project="tracemind">
+  <div class="shots">
+    <img class="shot" src="assets/identity-screening.webp" width="1050" height="1406" alt="A head and shoulders in profile, cut into thin amber slices">
+    <img class="shot" src="assets/tracemind.webp" width="1050" height="1406" alt="A ring of twisted coral strands with one strand picked out in white">
+    <img class="shot" src="assets/securedocs.webp" width="1050" height="1406" alt="A fanned stack of blue pages with lines blacked out">
   </div>
-</div>
+  <canvas class="liquid" aria-hidden="true"></canvas>
 
-<!-- ===================== CURSOR GLOW ===================== -->
-<div class="cursor-glow" id="cursorGlow"></div>
+  <h1 class="mark" aria-label="Akshit Gautam">
+    <span class="it" aria-hidden="true">a</span><span class="up" aria-hidden="true">k</span><span class="se" aria-hidden="true">s</span><span class="up" aria-hidden="true">h</span><span class="it" aria-hidden="true">i</span><span class="se" aria-hidden="true">t</span>
+  </h1>
 
-<!-- ===================== SCROLL PROGRESS BAR ===================== -->
-<div class="scroll-progress" id="scrollProgress"></div>
+  <svg class="guides" viewBox="0 0 1440 900" aria-hidden="true">
+    <circle cx="720" cy="450" r="507" opacity=".48"/>
+    <circle cx="720" cy="450" r="680" opacity=".24"/>
+    <g opacity=".18">
+      <line x1="720" y1="-3000" x2="720" y2="3900"/>
+      <line x1="-2280" y1="-2550" x2="3720" y2="3450"/>
+      <line x1="3720" y1="-2550" x2="-2280" y2="3450"/>
+    </g>
+    <g opacity=".15">
+      <line class="h-base" x1="-3000" y1="490" x2="4440" y2="490"/>
+      <line class="h-x" x1="-3000" y1="370" x2="4440" y2="370"/>
+    </g>
+  </svg>
 
-<!-- ===================== ANIMATED BACKGROUND PARTICLES ===================== -->
-<canvas id="particles"></canvas>
-
-<!-- ===================== NAVIGATION ===================== -->
-<nav id="navbar" aria-label="Primary">
-  <div class="nav-container">
-    <a href="#home" class="nav-logo" aria-label="Akshit Gautam, back to top">Akshit<span>.</span></a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-      <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
-      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+  <nav class="menu small" aria-label="Main">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+  </nav>
+  <p class="tagline small">Computer science student<br>Building web and AI tools</p>
+  <nav class="links small" aria-label="Profiles and resume">
+    <ul>
+      <li><a href="https://github.com/GlitchedAkshit" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="mailto:akshitgautam062@gmail.com">Email</a></li>
+      <li><a href="resume.pdf" download="Akshit-Gautam-Resume.pdf">Resume</a></li>
+    </ul>
+  </nav>
 
-    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+  <nav class="picker" aria-label="Featured projects">
+    <ul>
+      <li><a href="#parzival">Parzival<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5v6.5"/></svg></a></li>
+      <li><a href="#identity-screening">Identity Screening<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5v6.5"/></svg></a></li>
+      <li><a href="#tracemind">TraceMind AI<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5v6.5"/></svg></a></li>
+      <li><a href="#securedocs">SecureDocs<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5v6.5"/></svg></a></li>
+      <li><a href="#vision-assistant">Vision Assistant<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5v6.5"/></svg></a></li>
+    </ul>
+    <span class="bar" aria-hidden="true"></span>
+  </nav>
+
+  <div class="cta">
+    <a href="#contact">Get in touch</a>
+    <p>Open to internships</p>
   </div>
-</nav>
+  <p class="place small">Delhi, India</p>
+  <p class="sign small">Akshit Gautam &copy; 2026</p>
+</header>
 
 <main>
+<div id="projects">
 
-<!-- ===================== HERO SECTION ===================== -->
-<section id="home" class="hero">
-  <div class="hero-container">
-    <div class="hero-text fade-in">
-      <p class="hero-greeting">Hi, I'm</p>
-      <h1 class="hero-name">Akshit Gautam</h1>
-      <h2 class="hero-role">
-        <span id="typedText"></span><span class="cursor-blink" aria-hidden="true">|</span>
-      </h2>
-      <p class="hero-intro">
-        Hi! I'm Akshit Gautam, a Computer Science Engineering student passionate about
-        web development and creating responsive, user-friendly websites. I enjoy solving
-        real-world problems through programming and continuously improving my skills by
-        building projects and learning modern technologies.
+  <article class="project" id="tracemind" data-project="tracemind">
+    <h2>TraceMind AI</h2>
+    <div class="art">
+      <svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
+      <img src="assets/tracemind.webp" width="1050" height="1406" loading="lazy" alt="">
+    </div>
+    <div class="body">
+      <p class="lead">Finds the likely root cause of an outage from logs, traces, metrics and deployments, with evidence for each answer.</p>
+      <p>It ranked the right cause first for 87% of 46 synthetic faults, against 54% for a rules-only baseline.</p>
+      <dl>
+        <div><dt>Built with</dt><dd>FastAPI, PostgreSQL, Next.js, TypeScript, Docker</dd></div>
+        <div><dt>When</dt><dd>October to November 2026</dd></div>
+      </dl>
+      <p class="actions"><a href="https://github.com/GlitchedAkshit/Tracemind-AI" target="_blank" rel="noopener noreferrer">View code<span class="sr"> for TraceMind AI on GitHub</span></a></p>
+    </div>
+  </article>
+
+  <article class="project flip" id="identity-screening" data-project="identity-screening">
+    <h2>Identity Screening</h2>
+    <div class="art">
+      <svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
+      <img src="assets/identity-screening.webp" width="1050" height="1406" loading="lazy" alt="">
+    </div>
+    <div class="body">
+      <p class="lead">Checks five types of identity document for forgery, matches faces and scores the risk.</p>
+      <p>My trained reader raised correct passport-code reads from 31% to 97% on synthetic test images.</p>
+      <dl>
+        <div><dt>Built with</dt><dd>Python, PyTorch, OpenCV, FastAPI, Tesseract</dd></div>
+        <div><dt>When</dt><dd>September 2026, for Smart India Hackathon</dd></div>
+      </dl>
+      <p class="actions"><a href="https://github.com/GlitchedAkshit/SIH-fake-identity-screening" target="_blank" rel="noopener noreferrer">View code<span class="sr"> for Identity Screening on GitHub</span></a></p>
+    </div>
+  </article>
+
+  <article class="project" id="parzival" data-project="parzival">
+    <h2>Parzival</h2>
+    <div class="art">
+      <svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
+      <img src="assets/parzival.webp" width="1050" height="1406" loading="lazy" alt="">
+    </div>
+    <div class="body">
+      <p class="lead">A Windows voice assistant that runs without any cloud service.</p>
+      <p>It wakes to its name, chats through a local AI model, sets reminders, and controls the PC, smart-home devices and Android TV.</p>
+      <dl>
+        <div><dt>Built with</dt><dd>Python, JavaScript, Vosk, Ollama, Home Assistant</dd></div>
+        <div><dt>When</dt><dd>October 2026</dd></div>
+      </dl>
+      <p class="actions"><a href="https://github.com/GlitchedAkshit/Project-Parzival" target="_blank" rel="noopener noreferrer">View code<span class="sr"> for Parzival on GitHub</span></a></p>
+    </div>
+  </article>
+
+  <article class="project flip" id="securedocs" data-project="securedocs">
+    <h2>SecureDocs</h2>
+    <div class="art">
+      <svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
+      <img src="assets/securedocs.webp" width="1050" height="1406" loading="lazy" alt="">
+    </div>
+    <div class="body">
+      <p class="lead">A police evidence system, built as a team for Smart India Hackathon 2026.</p>
+      <p>I wrote the service that reads Hindi and English documents, sorts them by type and blacks out names, addresses and ID numbers.</p>
+      <dl>
+        <div><dt>Built with</dt><dd>Python, FastAPI, Tesseract, spaCy, Docker</dd></div>
+        <div><dt>When</dt><dd>September 2026</dd></div>
+      </dl>
+      <p class="actions">
+        <a href="https://github.com/GlitchedAkshit/SIH-ocr-redaction-microservice" target="_blank" rel="noopener noreferrer">View my service<span class="sr"> on GitHub</span></a>
+        <a href="https://github.com/GlitchedAkshit/securedocs-platform" target="_blank" rel="noopener noreferrer">View the platform<span class="sr"> on GitHub</span></a>
       </p>
-
-      <div class="hero-buttons">
-        <a href="resume.pdf" download class="btn btn-primary glow-btn" id="resumeBtn" aria-label="Download resume PDF">
-          <i class="fa-solid fa-download" aria-hidden="true"></i> Download Resume
-        </a>
-        <a href="#contact" class="btn btn-outline" aria-label="Go to contact section">
-          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contact Me
-        </a>
-      </div>
-
-      <div class="hero-socials">
-        <a href="https://github.com/GlitchedAkshit" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-        <a href="https://linkedin.com/in/akshitgautam14" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-        <a href="mailto:akshitgautam062@email.com" aria-label="Send an email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-      </div>
     </div>
+  </article>
 
-    <div class="hero-visual fade-in">
-      <div class="profile-ring">
-        <div class="profile-placeholder">
-          <i class="fa-solid fa-code" aria-hidden="true"></i>
-        </div>
-        <div class="orbit-dot dot1"><i class="fa-brands fa-html5" aria-hidden="true"></i></div>
-        <div class="orbit-dot dot2"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div>
-        <div class="orbit-dot dot3"><i class="fa-brands fa-js" aria-hidden="true"></i></div>
-        <div class="orbit-dot dot4"><i class="fa-brands fa-react" aria-hidden="true"></i></div>
-      </div>
+  <article class="project" id="vision-assistant" data-project="vision-assistant">
+    <h2>Vision Assistant</h2>
+    <div class="art">
+      <svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
+      <img src="assets/vision-assistant.webp" width="1050" height="1406" loading="lazy" alt="">
     </div>
-  </div>
-
-  <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-  </a>
-</section>
-
-<!-- ===================== ABOUT SECTION ===================== -->
-<section id="about" class="section about">
-  <div class="section-header fade-in">
-    <p class="section-tag">About Me</p>
-    <h2 class="section-title">About Me</h2>
-  </div>
-
-  <div class="about-container">
-    <div class="about-text fade-in">
-      <p>
-        I am currently pursuing B.Tech in Computer Science Engineering at
-        Guru Tegh Bahadur Institute of Technology (GTBIT), affiliated with GGSIPU.
-        My goal is to become a skilled frontend developer and contribute to impactful
-        software projects. I enjoy learning new technologies, exploring UI/UX design,
-        and building interactive web applications.
-      </p>
-
-      <div class="soft-skills">
-        <span class="soft-skill-pill"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Problem Solving</span>
-        <span class="soft-skill-pill"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Teamwork</span>
-        <span class="soft-skill-pill"><i class="fa-solid fa-comments" aria-hidden="true"></i> Communication</span>
-        <span class="soft-skill-pill"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Learner</span>
-        <span class="soft-skill-pill"><i class="fa-solid fa-clock" aria-hidden="true"></i> Time Management</span>
-      </div>
+    <div class="body">
+      <p class="lead">A Windows app that turns webcam hand gestures into mouse, scroll, volume and screenshot controls.</p>
+      <p>Winks and head nods control media. It calibrates to each person and gives voice feedback.</p>
+      <dl>
+        <div><dt>Built with</dt><dd>Python, OpenCV, MediaPipe, CustomTkinter</dd></div>
+        <div><dt>When</dt><dd>August 2026</dd></div>
+      </dl>
+      <p class="actions"><a href="https://github.com/GlitchedAkshit/AI-Vision-Assistant" target="_blank" rel="noopener noreferrer">View code<span class="sr"> for AI Vision Assistant on GitHub</span></a></p>
     </div>
+  </article>
 
-    <!-- Statistics -->
-    <div class="stats fade-in">
-      <div class="stat-card glass">
-        <h3 class="counter" data-target="2">0</h3>
-        <p>Projects Completed</p>
-      </div>
-      <div class="stat-card glass">
-        <h3 class="counter" data-target="9">0</h3>
-        <p>Technologies Learned</p>
-      </div>
-      <div class="stat-card glass goal-card">
-        <h3><i class="fa-solid fa-bullseye" aria-hidden="true"></i></h3>
-        <p>Current Goal: Become a Full Stack Developer</p>
-      </div>
-    </div>
+  <section class="plain more" aria-labelledby="more-title">
+    <h2 id="more-title">More projects</h2>
+    <ul class="rows">
+      <li>
+        <h3>Flight Seat Reservation System</h3>
+        <p>A console app that books and cancels flights, manages seats and saves bookings to file. C++, OOP, file handling.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/GlitchedAkshit/Personal-Information" target="_blank" rel="noopener noreferrer">This portfolio</a></h3>
+        <p>Built with HTML, CSS, JavaScript and WebGL, without any libraries.</p>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<section class="plain" id="about">
+  <h2>About</h2>
+  <div class="wide">
+    <p class="statement">I am currently pursuing B.Tech in Computer Science Engineering at Guru Tegh Bahadur Institute of Technology (GTBIT), affiliated with GGSIPU.</p>
+    <p>My goal is to become a skilled frontend developer and contribute to impactful software projects. I enjoy learning new technologies, exploring UI/UX design, and building interactive web applications.</p>
+    <dl>
+      <div><dt>Strengths</dt><dd>Problem solving, teamwork, communication, quick learner, time management</dd></div>
+      <div><dt>Current goal</dt><dd>Become a full stack developer</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ===================== SKILLS SECTION ===================== -->
-<section id="skills" class="section skills">
-  <div class="section-header fade-in">
-    <p class="section-tag">Skills</p>
-    <h2 class="section-title">What I Work With</h2>
-  </div>
-
-  <div class="skills-container">
-    <div class="skill-bars fade-in">
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>HTML</span><span>80%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>CSS</span><span>75%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>JavaScript</span><span>65%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>React (Learning)</span><span>35%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="35"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>C++</span><span>75%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>Java</span><span>65%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>Python</span><span>65%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>Git</span><span>70%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
-      </div>
-      <div class="skill-bar-item">
-        <div class="skill-bar-label"><span>GitHub</span><span>70%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-icons fade-in">
-      <div class="skill-icon-card glass"><i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i><span>CSS</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-react" aria-hidden="true"></i><span>React</span></div>
-      <div class="skill-icon-card glass"><i class="fa-solid fa-code" aria-hidden="true"></i><span>C++</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-java" aria-hidden="true"></i><span>Java</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-git-alt" aria-hidden="true"></i><span>Git</span></div>
-      <div class="skill-icon-card glass"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></div>
-    </div>
+<section class="plain" id="skills">
+  <h2>Skills</h2>
+  <div class="wide">
+    <ul class="gauge">
+      <li style="--v:80"><span>HTML</span><i></i><b>80%</b></li>
+      <li style="--v:75"><span>CSS</span><i></i><b>75%</b></li>
+      <li style="--v:75"><span>C++</span><i></i><b>75%</b></li>
+      <li style="--v:70"><span>Git</span><i></i><b>70%</b></li>
+      <li style="--v:70"><span>GitHub</span><i></i><b>70%</b></li>
+      <li style="--v:65"><span>JavaScript</span><i></i><b>65%</b></li>
+      <li style="--v:65"><span>Java</span><i></i><b>65%</b></li>
+      <li style="--v:65"><span>Python</span><i></i><b>65%</b></li>
+      <li style="--v:35"><span>React, learning</span><i></i><b>35%</b></li>
+    </ul>
+    <p>Also used in the projects above: FastAPI, Next.js, PostgreSQL, PyTorch, OpenCV, MediaPipe, Tesseract and Docker.</p>
   </div>
 </section>
 
-<!-- ===================== PROJECTS SECTION ===================== -->
-<section id="projects" class="section projects">
-  <div class="section-header fade-in">
-    <p class="section-tag">Projects</p>
-    <h2 class="section-title">Featured Projects</h2>
-  </div>
-
-  <div class="projects-grid">
-    <div class="project-card glass fade-in">
-      <div class="project-icon"><i class="fa-solid fa-plane" aria-hidden="true"></i></div>
-      <h3>Flight Seat Reservation System</h3>
-      <p class="project-tech">C++ &bull; OOP &bull; File Handling</p>
-      <p class="project-desc">
-        A console-based flight reservation system that allows users to book flights,
-        cancel reservations, manage seat availability, and store booking information
-        using file handling.
-      </p>
-      <div class="project-links">
-        <button type="button" class="btn btn-small btn-outline btn-disabled" disabled aria-disabled="true" aria-label="GitHub repository coming soon">
-          <i class="fa-brands fa-github" aria-hidden="true"></i> Coming Soon
-        </button>
-        <button type="button" class="btn btn-small btn-primary btn-disabled" disabled aria-disabled="true" aria-label="Live demo coming soon">
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Coming Soon
-        </button>
-      </div>
-    </div>
-
-    <div class="project-card glass fade-in">
-      <div class="project-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
-      <h3>Personal Portfolio Website</h3>
-      <p class="project-tech">HTML &bull; CSS &bull; JavaScript</p>
-      <p class="project-desc">
-        A responsive portfolio website showcasing my skills, education, projects,
-        and contact details with modern UI and interactive animations.
-      </p>
-      <div class="project-links">
-        <button type="button" class="btn btn-small btn-outline btn-disabled" disabled aria-disabled="true" aria-label="GitHub repository coming soon">
-          <i class="fa-brands fa-github" aria-hidden="true"></i> Coming Soon
-        </button>
-         <button type="button" class="btn btn-small btn-primary btn-disabled" disabled aria-disabled="true" aria-label="Live demo coming soon">
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Coming Soon
-      </div>
-    </div>
+<section class="plain" id="education">
+  <h2>Education</h2>
+  <div class="wide">
+    <p class="statement">Bachelor of Technology, Computer Science Engineering</p>
+    <dl>
+      <div><dt>When</dt><dd>2024 to present</dd></div>
+      <div><dt>Where</dt><dd>Guru Tegh Bahadur Institute of Technology (GTBIT), affiliated to GGSIPU</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ===================== EDUCATION SECTION ===================== -->
-<section id="education" class="section education">
-  <div class="section-header fade-in">
-    <p class="section-tag">Education</p>
-    <h2 class="section-title">My Academic Journey</h2>
-  </div>
-
-  <div class="timeline">
-    <div class="timeline-item fade-in">
-      <div class="timeline-dot"></div>
-      <div class="timeline-content glass">
-        <h3>Bachelor of Technology</h3>
-        <p class="timeline-date">2024 &ndash; Present</p>
-        <p class="timeline-sub">Computer Science Engineering</p>
-        <p class="timeline-org">Guru Tegh Bahadur Institute of Technology (GTBIT)</p>
-        <p class="timeline-org">Affiliated to GGSIPU</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CONTACT SECTION ===================== -->
-<section id="contact" class="section contact">
-  <div class="section-header fade-in">
-    <p class="section-tag">Contact</p>
-    <h2 class="section-title">Let's Connect</h2>
-  </div>
-
-  <div class="contact-container">
-    <div class="contact-cards fade-in">
-      <a href="mailto:akshitgautam062@email.com" class="contact-card glass" aria-label="Email me at akshitgautam062@email.com">
-        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-        <h3>Email</h3>
-        <p>akshitgautam062@email.com</p>
-      </a>
-      <a href="https://github.com/GlitchedAkshit" target="_blank" rel="noopener noreferrer" class="contact-card glass" aria-label="Visit my GitHub profile">
-        <i class="fa-brands fa-github" aria-hidden="true"></i>
-        <h3>GitHub</h3>
-        <p>github.com/GlitchedAkshit</p>
-      </a>
-      <a href="https://linkedin.com/in/akshitgautam14" target="_blank" rel="noopener noreferrer" class="contact-card glass" aria-label="Visit my LinkedIn profile">
-        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-        <h3>LinkedIn</h3>
-        <p>linkedin.com/in/akshitgautam14</p>
-      </a>
-    </div>
-
-    <form class="contact-form glass fade-in" id="contactForm">
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
-      </div>
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="Your email" autocomplete="email" required>
-      </div>
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary glow-btn full-width">
-        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
-      </button>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+<section class="plain contact" id="contact">
+  <h2>Get in touch</h2>
+  <div class="wide">
+    <form id="contactForm">
+      <p><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></p>
+      <p><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></p>
+      <p><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></p>
+      <button type="submit">Write the email</button>
+      <p class="status" id="formStatus" role="status"></p>
     </form>
+    <dl>
+      <div><dt>Email</dt><dd><a href="mailto:akshitgautam062@gmail.com">akshitgautam062@gmail.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/GlitchedAkshit" target="_blank" rel="noopener noreferrer">github.com/GlitchedAkshit</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/akshitgautam14" target="_blank" rel="noopener noreferrer">linkedin.com/in/akshitgautam14</a></dd></div>
+      <div><dt>Resume</dt><dd><a href="resume.pdf" download="Akshit-Gautam-Resume.pdf">Download PDF</a></dd></div>
+    </dl>
   </div>
 </section>
-
 </main>
 
-<!-- ===================== FOOTER ===================== -->
-<footer class="footer">
+<footer class="foot">
   <p>&copy; 2026 Akshit Gautam</p>
-  <p>Built with HTML, CSS &amp; JavaScript</p>
+  <p><a href="#home">Back to top</a></p>
 </footer>
-
-<!-- ===================== BACK TO TOP ===================== -->
-<button id="backToTop" aria-label="Back to top">
-  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-</button>
 
 <script src="script.js"></script>
 </body>
