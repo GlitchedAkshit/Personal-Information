@@ -1,15 +1,17 @@
 (() => {
   'use strict';
 
-  // Same order as the project list in the hero. The middle one is the default.
+  // Same order as the project list in the hero.
   const PROJECTS = [
     { id: 'parzival', ground: '#04303d', alt: 'A glossy cyan sphere with sound ripples spreading across it' },
     { id: 'identity-screening', ground: '#3d2200', alt: 'A head and shoulders in profile, cut into thin amber slices' },
     { id: 'tracemind', ground: '#160705', alt: 'A ring of twisted coral strands with one strand picked out in white' },
     { id: 'securedocs', ground: '#081d57', alt: 'A fanned stack of blue pages with lines blacked out' },
-    { id: 'vision-assistant', ground: '#00331a', alt: 'An open green hand with its joints mapped in white' }
+    { id: 'vision-assistant', ground: '#00331a', alt: 'An open green hand with its joints mapped in white' },
+    { id: 'aether', ground: '#10161b', alt: 'A white sphere pulled apart into nested shells around an amber core' }
   ];
-  const HOME = 2;
+  const COUNT = PROJECTS.length;
+  const HOME = 2; // TraceMind is shown first
 
   const hero = document.querySelector('.hero');
   const canvas = hero.querySelector('.liquid');
@@ -21,7 +23,7 @@
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const src = (i) => `assets/${PROJECTS[i].id}.webp`;
-  const around = (i) => [(i + 4) % 5, i, (i + 1) % 5];
+  const around = (i) => [(i + COUNT - 1) % COUNT, i, (i + 1) % COUNT];
 
   let active = HOME;
   let liquid = null;
@@ -105,7 +107,7 @@
   const SCENE_FS = `#version 300 es
     precision highp float; precision highp sampler2DArray;
     uniform sampler2D field; uniform sampler2DArray art;
-    uniform vec2 res; uniform float dpr, reach; uniform vec4 rect[3]; uniform float weight[15];
+    uniform vec2 res; uniform float dpr, reach; uniform vec4 rect[3]; uniform float weight[${3 * COUNT}];
     out vec4 o;
     void main() {
       float v = texture(field, gl_FragCoord.xy / res).r;
@@ -121,8 +123,8 @@
         vec2 fit = vec2(1050., 1406.) * max(b.z / 1050., b.w / 1406.);
         vec2 uv = clamp((p - b.xy - .5 * b.zw) / fit + .5, 0., 1.);
         vec3 c = vec3(0.);
-        for (int j = 0; j < 5; j++) {
-          float m = weight[k * 5 + j];
+        for (int j = 0; j < ${COUNT}; j++) {
+          float m = weight[k * ${COUNT} + j];
           if (m > .001) c += m * textureGrad(art, vec3(uv, float(j)), dx / fit, dy / fit).rgb;
         }
         sum += vec4(c, 1.) * inside;
@@ -156,7 +158,7 @@
     const art = gl.createTexture();
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, art);
-    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 11, gl.RGBA8, 1050, 1406, 5);
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 11, gl.RGBA8, 1050, 1406, COUNT);
     images.forEach((img, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, 1050, 1406, 1, gl.RGBA, gl.UNSIGNED_BYTE, img));
     gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -204,9 +206,9 @@
     let last = 0;
     let request = 0;
     let alive = true;
-    const weight = new Float32Array(15);
-    const goal = new Float32Array(15);
-    around(active).forEach((p, k) => { weight[k * 5 + p] = goal[k * 5 + p] = 1; });
+    const weight = new Float32Array(3 * COUNT);
+    const goal = new Float32Array(3 * COUNT);
+    around(active).forEach((p, k) => { weight[k * COUNT + p] = goal[k * COUNT + p] = 1; });
 
     const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -295,7 +297,7 @@
       // artwork cross-fades towards the chosen project
       let changing = false;
       const ease = 1 - Math.exp(-dt / .15);
-      for (let i = 0; i < 15; i++) {
+      for (let i = 0; i < weight.length; i++) {
         const gap = goal[i] - weight[i];
         if (Math.abs(gap) < .002) weight[i] = goal[i];
         else { weight[i] += gap * ease; changing = true; }
@@ -349,7 +351,7 @@
       measure, sweep, end,
       change(next) {
         goal.fill(0);
-        next.forEach((p, k) => { goal[k * 5 + p] = 1; });
+        next.forEach((p, k) => { goal[k * COUNT + p] = 1; });
         sweep(620);
       }
     };
